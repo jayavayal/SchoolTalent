@@ -1,0 +1,21 @@
+@page "/discover"
+
+<section class="section">
+    <h1>Student Discovery</h1>
+    <div class="two-col">
+        <div class="glass-card" style="padding:0.8rem;"><div class="skeleton"></div></div>
+        <div class="glass-card" style="padding:0.8rem;"><div class="skeleton"></div></div>
+    </div>
+    <div class="filter-grid glass-card">
+        <select><option>Talent Category</option><option>Music</option><option>Dance</option><option>Art</option><option>Sports</option></select>
+        <select><option>Location</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option></select>
+        <select><option>Age Group</option><option>10-13</option><option>14-16</option><option>17-18</option></select>
+    </div>
+    <div class="masonry-grid">
+        <StudentCard Name="Leena George" TopTalent="Creative Writing" />
+        <StudentCard Name="Ishaan Rao" TopTalent="Street Dance" />
+        <StudentCard Name="Sana Ali" TopTalent="Athletics - Sprint" />
+        <StudentCard Name="Noah Francis" TopTalent="Piano Performance" />
+        <StudentCard Name="Nyla Khan" TopTalent="3D Art & Design" />
+    </div>
+</section>

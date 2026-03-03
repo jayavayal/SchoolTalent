@@ -1,0 +1,24 @@
+@using SchoolTalent.Domain.Enums
+
+<article class="student-card glass-card">
+    <img src="@PhotoUrl" alt="@Name" />
+    <div class="student-content">
+        <h3>@Name</h3>
+        <p class="muted">@TopTalent</p>
+        <div class="badge-row">
+            <AchievementBadge Label="@PrimaryBadge" />
+            <AchievementBadge Label="@SecondaryBadge" />
+        </div>
+        <span class="chip">@Category</span>
+    </div>
+</article>
+
+@code {
+    [Parameter] public string Name { get; set; } = "Student Name";
+    [Parameter] public string TopTalent { get; set; } = "Top Talent";
+    [Parameter] public string PhotoUrl { get; set; } = "https://images.unsplash.com/photo-1542204625-de293a50df19?auto=format&fit=crop&w=500&q=80";
+    [Parameter] public string PrimaryBadge { get; set; } = "National Award";
+    [Parameter] public string SecondaryBadge { get; set; } = "Top Performer";
+    [Parameter] public TalentCategory Category { get; set; } = TalentCategory.Music;
+}
+

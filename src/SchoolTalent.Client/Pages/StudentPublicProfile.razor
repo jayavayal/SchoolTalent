@@ -1,0 +1,42 @@
+@page "/student/{Id:int}"
+@using SchoolTalent.Domain.Enums
+
+<section class="profile-header gradient">
+    <img class="profile-photo" src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=500&q=80" alt="Profile" />
+    <div>
+        <h1>Arjun Philip</h1>
+        <p>Actor | Dancer | Public Speaker</p>
+        <a class="btn gold" href="/contact">Contact / Audition Request</a>
+    </div>
+</section>
+
+<section class="section two-col">
+    <article class="glass-card">
+        <h2>Talent Showcase</h2>
+        <div class="skill"><span>Acting</span><progress max="100" value="92"></progress></div>
+        <div class="skill"><span>Dance</span><progress max="100" value="81"></progress></div>
+        <div class="skill"><span>Writing</span><progress max="100" value="75"></progress></div>
+    </article>
+    <article class="glass-card">
+        <h2>Achievements Timeline</h2>
+        <ul class="timeline">
+            <li><AchievementBadge Label="Best School Actor - 2025" /></li>
+            <li><AchievementBadge Label="Inter-school Dance Gold" /></li>
+            <li><AchievementBadge Label="Youth Festival Finalist" /></li>
+        </ul>
+    </article>
+</section>
+
+<section class="section">
+    <h2>Portfolio Gallery</h2>
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80" alt="Portfolio 1" />
+        <img src="https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?auto=format&fit=crop&w=800&q=80" alt="Portfolio 2" />
+        <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=800&q=80" alt="Portfolio 3" />
+    </div>
+</section>
+
+@code {
+    [Parameter] public int Id { get; set; }
+}
+

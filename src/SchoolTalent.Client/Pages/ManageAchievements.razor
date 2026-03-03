@@ -1,0 +1,48 @@
+@page "/achievements/manage"
+@inject IJSRuntime JS
+
+<section class="section">
+    <h1>Manage Achievements</h1>
+    <article class="glass-card form-stack">
+        <div class="form-grid">
+            <input placeholder="Title" />
+            <select><option>Type</option><option>Award</option><option>Certificate</option><option>Competition</option><option>Academic</option></select>
+            <input type="date" />
+            <input placeholder="Issuing organization" />
+            <input type="file" />
+            <textarea placeholder="Description"></textarea>
+        </div>
+        <button class="btn gold confetti-trigger" type="button" @onclick="AddAchievementAsync">Add Achievement</button>
+    </article>
+    <div class="two-col">
+        <article class="glass-card">
+            <h2>Achievement Cards</h2>
+            <AchievementBadge Label="Gold Medal - Robotics Championship" />
+        </article>
+        <article class="glass-card">
+            <h2>Timeline View</h2>
+            <ul class="timeline">
+                <li>2026 - National Art Winner</li>
+                <li>2025 - Science Fair Champion</li>
+            </ul>
+        </article>
+    </div>
+
+    @if (ShowToast)
+    {
+        <div class="toast">Achievement added successfully.</div>
+    }
+</section>
+
+@code {
+    private bool ShowToast;
+
+    private async Task AddAchievementAsync()
+    {
+        ShowToast = true;
+        await JS.InvokeVoidAsync("schoolTalentConfetti.burst");
+        StateHasChanged();
+        await Task.Delay(1800);
+        ShowToast = false;
+    }
+}
